@@ -30,8 +30,8 @@ public class MixinJoinMultiplayerScreen {
             )
     )
     public LayoutElement showserverlist$redirectCreateDirectConnectButton(LinearLayout instance, LayoutElement child) {
-        if (isInWorld()) {
-            this.directConnectionButton = (Button) child;
+        if (isInWorld() && child instanceof Button button) {
+            this.directConnectionButton = button;
         }
         return instance.addChild(child);
     }
@@ -47,16 +47,24 @@ public class MixinJoinMultiplayerScreen {
     }
     @Inject(method = "init", at = @At("TAIL"))
     public void showserverlist$onInit(CallbackInfo ci){
-        if (isInWorld()) {
-            this.selectButton.active = false;
-            this.directConnectionButton.active = false;
-        }
+        disableJoinButtons();
     }
 
     @Inject(method = "onSelectedChange", at = @At("TAIL"))
     public void showserverlist$onSelectedChange(CallbackInfo ci){
-        if (isInWorld()) {
+        disableJoinButtons();
+    }
+
+    // Joining is not possible while connected; the buttons may be missing if another mod changes the screen.
+    @Unique
+    private void disableJoinButtons() {
+        if (!isInWorld()) {
+            return;
+        }
+        if (this.selectButton != null) {
             this.selectButton.active = false;
+        }
+        if (this.directConnectionButton != null) {
             this.directConnectionButton.active = false;
         }
     }

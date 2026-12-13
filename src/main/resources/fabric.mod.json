@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "showserverlist",
+  "id": "${mod_id}",
   "version": "${version}",
-  "name": "showserverlist",
-  "description": "",
+  "name": "${name}",
+  "description": "${description}",
   "authors": [],
   "contact": {},
-  "license": "All-Rights-Reserved",
+  "license": "MIT",
   "icon": "icon.png",
   "environment": "client",
   "entrypoints": {

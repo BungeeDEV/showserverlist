@@ -24,28 +24,6 @@ loom{
 }
 
 repositories {
-    google()
-    maven {
-        url = 'https://maven.parchmentmc.org/'
-        content {
-            includeGroup 'org.parchmentmc.data'
-        }
-    }
-    maven {
-        url = 'https://maven.terraformersmc.com/releases/'
-        content {
-            includeGroup 'com.terraformersmc'
-        }
-    }
-    maven {
-        url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
-        content {
-            includeGroup 'fuzs.forgeconfigapiport'
-        }
-    }
-    maven {
-        url = 'https://maven.izzel.io/releases/'
-    }
     mavenCentral()
 }
 
@@ -83,7 +61,7 @@ java {
 }
 
 jar {
-    from("LICENSE") {
+    from("LICENSE.txt") {
         rename { "${it}_${MOD_ID}" }
     }
 }

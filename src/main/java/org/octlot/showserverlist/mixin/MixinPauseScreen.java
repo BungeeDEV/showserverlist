@@ -25,10 +25,10 @@ public class MixinPauseScreen {
                     ordinal = 3
             )
     )
-    public void onInit(CallbackInfo ci, @Local(name = "iconButtonRow") LinearLayout iconButtonRow) {
+    public void showserverlist$addServerListButton(CallbackInfo ci, @Local(name = "iconButtonRow") LinearLayout iconButtonRow) {
         Screen currentScreen = (Screen) (Object) this;
         SpriteIconButton button = SpriteIconButton.builder(
-                Component.literal("Server List"),
+                Component.translatable("showserverlist.button.server_list"),
                 (_) -> Minecraft.getInstance().gui.setScreen(new JoinMultiplayerScreen(currentScreen)),
                 true
         ).width(20).sprite(Identifier.fromNamespaceAndPath("showserverlist", "servers"), 16, 16).withTootip().build();
